@@ -1,0 +1,12 @@
+{
+  "domain": "daikin_infrared",
+  "name": "Daikin AC (Infrared)",
+  "codeowners": ["@BokoEnos"],
+  "config_flow": true,
+  "dependencies": ["infrared"],
+  "documentation": "https://www.home-assistant.io/integrations/daikin_infrared",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "quality_scale": "bronze",
+  "requirements": ["daikin-ir-encoder==0.1.0"]
+}

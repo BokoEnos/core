@@ -1256,10 +1256,21 @@
       "supported_by": "renault"
     },
     "daikin": {
-      "name": "Daikin AC",
-      "integration_type": "device",
-      "config_flow": true,
-      "iot_class": "local_polling"
+      "name": "Daikin",
+      "integrations": {
+        "daikin": {
+          "integration_type": "device",
+          "config_flow": true,
+          "iot_class": "local_polling",
+          "name": "Daikin AC"
+        },
+        "daikin_infrared": {
+          "integration_type": "device",
+          "config_flow": true,
+          "iot_class": "local_push",
+          "name": "Daikin AC (Infrared)"
+        }
+      }
     },
     "danfoss_air": {
       "name": "Danfoss Air",

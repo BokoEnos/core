@@ -1,0 +1,71 @@
+send_command:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: daikin_infrared
+    power:
+      default: true
+      selector:
+        boolean:
+    mode:
+      default: cool
+      selector:
+        select:
+          translation_key: mode
+          options:
+            - auto
+            - dry
+            - cool
+            - heat
+            - fan
+    temperature:
+      default: 21
+      selector:
+        number:
+          min: 10
+          max: 32
+          step: 1
+          unit_of_measurement: "°C"
+    fan_speed:
+      default: auto
+      selector:
+        select:
+          translation_key: fan_speed
+          options:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - auto
+            - night
+            - comfort
+    advanced_options:
+      collapsed: true
+      fields:
+        vswing:
+          default: false
+          selector:
+            boolean:
+        hswing:
+          default: false
+          selector:
+            boolean:
+        intelligent_eye:
+          default: false
+          selector:
+            boolean:
+        econo:
+          default: false
+          selector:
+            boolean:
+        outdoor_quiet:
+          default: false
+          selector:
+            boolean:
+        powerful:
+          default: false
+          selector:
+            boolean:

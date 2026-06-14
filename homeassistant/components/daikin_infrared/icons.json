@@ -1,0 +1,31 @@
+{
+  "entity": {
+    "button": {
+      "powerful": {
+        "default": "mdi:rocket-launch"
+      }
+    },
+    "climate": {
+      "daikin_infrared": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "eco": "mdi:leaf",
+              "eco_intelligent_eye": "mdi:plus",
+              "eco_outdoor_quiet": "mdi:plus",
+              "eco_outdoor_quiet_intelligent_eye": "mdi:plus",
+              "intelligent_eye": "mdi:eye-outline",
+              "outdoor_quiet": "mdi:ear-hearing-off",
+              "outdoor_quiet_intelligent_eye": "mdi:plus"
+            }
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "send_command": {
+      "service": "mdi:air-conditioner"
+    }
+  }
+}

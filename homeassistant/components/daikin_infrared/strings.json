@@ -1,0 +1,142 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_service%]"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "emitter_entity_id": "Infrared emitter",
+          "variant": "Protocol variant"
+        },
+        "data_description": {
+          "emitter_entity_id": "An infrared emitter (e.g. from an ESPHome device) within line-of-sight of this AC.",
+          "variant": "Pick 3-frame for newer Daikin AC models or 1-frame for older ones."
+        },
+        "description": "Pick the infrared emitter that will drive this air conditioner and the remote variant your AC accepts."
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "powerful": {
+        "name": "Powerful"
+      }
+    },
+    "climate": {
+      "daikin_infrared": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "1": "Level 1",
+              "2": "Level 2",
+              "3": "Level 3",
+              "4": "Level 4",
+              "5": "Level 5",
+              "comfort": "Comfort",
+              "night": "Night (quiet)"
+            }
+          },
+          "preset_mode": {
+            "state": {
+              "eco": "Eco",
+              "eco_intelligent_eye": "Eco+Eye",
+              "eco_outdoor_quiet": "Eco+Quiet",
+              "eco_outdoor_quiet_intelligent_eye": "Eco+Quiet+Eye",
+              "intelligent_eye": "Eye",
+              "outdoor_quiet": "Quiet",
+              "outdoor_quiet_intelligent_eye": "Quiet+Eye"
+            }
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "fan_speed": {
+      "options": {
+        "1": "Level 1",
+        "2": "Level 2",
+        "3": "Level 3",
+        "4": "Level 4",
+        "5": "Level 5",
+        "auto": "Auto",
+        "comfort": "Comfort",
+        "night": "Night (quiet)"
+      }
+    },
+    "mode": {
+      "options": {
+        "auto": "Auto",
+        "cool": "Cool",
+        "dry": "Dry",
+        "fan": "Fan only",
+        "heat": "Heat"
+      }
+    },
+    "variant": {
+      "options": {
+        "1frame": "1-frame (older models)",
+        "3frame": "3-frame (newer models)"
+      }
+    }
+  },
+  "services": {
+    "send_command": {
+      "description": "Synthesizes a Daikin AC IR frame from the supplied settings and transmits it via the targeted device's configured infrared emitter. The air conditioner has no return channel, so this action assumes — but cannot confirm — that the AC obeyed.",
+      "fields": {
+        "device_id": {
+          "description": "Which Daikin AC device to send the command to.",
+          "name": "Air conditioner"
+        },
+        "econo": {
+          "description": "Enable econo mode (limits peak compressor power).",
+          "name": "Econo"
+        },
+        "fan_speed": {
+          "description": "Fan speed — numeric levels 1–5, plus auto, night (quiet), or comfort (auto fan with redirected airflow).",
+          "name": "Fan speed"
+        },
+        "hswing": {
+          "description": "Enable horizontal louver swing.",
+          "name": "Horizontal swing"
+        },
+        "intelligent_eye": {
+          "description": "Enable motion-based energy saving.",
+          "name": "Intelligent Eye"
+        },
+        "mode": {
+          "description": "Operating mode. Dry has no temperature setting.",
+          "name": "Mode"
+        },
+        "outdoor_quiet": {
+          "description": "Reduce outdoor compressor/fan noise. Not available in fan or dry mode.",
+          "name": "Outdoor unit quiet"
+        },
+        "power": {
+          "description": "Turn the AC on or off.",
+          "name": "Power"
+        },
+        "powerful": {
+          "description": "Boost mode for 20 minutes. Auto-disables econo, outdoor-quiet, intelligent-eye, and comfort fan.",
+          "name": "Powerful"
+        },
+        "temperature": {
+          "description": "Target temperature in °C. Valid range depends on the mode (cool 18–32, heat 10–30, auto 18–30); ignored in dry and fan modes.",
+          "name": "Temperature"
+        },
+        "vswing": {
+          "description": "Enable vertical louver swing. Mutually exclusive with comfort fan.",
+          "name": "Vertical swing"
+        }
+      },
+      "name": "Send command",
+      "sections": {
+        "advanced_options": {
+          "description": "Less commonly used Daikin features. All default to off.",
+          "name": "Advanced options"
+        }
+      }
+    }
+  }
+}
